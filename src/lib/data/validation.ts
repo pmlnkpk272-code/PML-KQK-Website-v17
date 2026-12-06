@@ -12,6 +12,7 @@ import type {
   TalentEntry,
 } from "./types";
 import { isSafeUrl } from "@/lib/utils";
+import { isUploadedFile } from "@/lib/storage/media";
 
 export type FieldErrors = Record<string, string>;
 
@@ -55,7 +56,7 @@ export const validators = {
     req(e, "title", m.title, "Title", 2);
     if (m.type === "image" && !m.src) e.src = "Upload an image or paste an image URL.";
     if (m.type === "video" && !m.thumbnail) e.thumbnail = "Add a video thumbnail.";
-    if (m.type === "video" && m.videoUrl && !m.videoUrl.startsWith("media:")) url(e, "videoUrl", m.videoUrl);
+    if (m.type === "video" && m.videoUrl && !isUploadedFile(m.videoUrl)) url(e, "videoUrl", m.videoUrl);
     return e;
   },
   social(s: Partial<SocialPost>): FieldErrors {
@@ -65,7 +66,7 @@ export const validators = {
     if (s.postType === "image" && !s.image) e.image = "Image posts need an image.";
     if (s.postType === "video" && !s.thumbnail) e.thumbnail = "Video posts need a thumbnail.";
     url(e, "externalUrl", s.externalUrl);
-    if (s.videoUrl && !s.videoUrl.startsWith("media:")) url(e, "videoUrl", s.videoUrl);
+    if (s.videoUrl && !isUploadedFile(s.videoUrl)) url(e, "videoUrl", s.videoUrl);
     return e;
   },
   applications(a: Partial<MembershipApplication>): FieldErrors {
@@ -96,7 +97,7 @@ export const validators = {
     const e: FieldErrors = {};
     req(e, "title", x.title, "Title", 3);
     req(e, "edition", x.edition, "Edition");
-    if (x.fileUrl && !x.fileUrl.startsWith("media:")) url(e, "fileUrl", x.fileUrl);
+    if (x.fileUrl && !isUploadedFile(x.fileUrl)) url(e, "fileUrl", x.fileUrl);
     return e;
   },
   wings(x: Partial<Wing>): FieldErrors {

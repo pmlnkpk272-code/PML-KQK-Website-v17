@@ -67,7 +67,7 @@ Settings → Domains → add `www.pmlkqk.com.pk` and follow the DNS instructions
 |---|---|
 | `DATA_ENCRYPTION_KEY` | Extra protection: keeps the encryption key outside the database. Set it **before the first start** (or never), because data encrypted with the generated key can't be read with a different key. Generate: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` |
 | `ADMIN_PASSWORD` | Use your own starting password instead of the default (only read when no admin exists yet). |
-| `BLOB_READ_WRITE_TOKEN` | Connect a **Vercel Blob** store (Storage → Blob → Public) to keep files on Vercel's file CDN instead of the database — useful if you upload many large videos (Neon Free has 0.5 GB). |
+| `BLOB_READ_WRITE_TOKEN` | Connect a **Vercel Blob** store (Storage → Blob → Private) to keep files in Vercel Blob instead of the database — useful if you upload many large videos (Neon Free has 0.5 GB). |
 | `ADMIN_DISABLE_2FA=true` | Emergency only, if the authenticator phone is lost. Remove it again afterwards. |
 
 ## Security built in

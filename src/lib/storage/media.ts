@@ -1,7 +1,7 @@
 /**
  * Uploads for the admin dashboard.
  *
- * Files go straight from the browser to Vercel Blob storage (public CDN URLs), after the server checks
+ * Files go straight from the browser to private Vercel Blob storage and are served via `/api/v1/blob/...`, after the server checks
  * that the uploader is a signed-in administrator and that the file type and size are allowed.
  * Content records keep the file's https URL.
  *
@@ -51,7 +51,12 @@ export async function resolveMediaUrl(ref?: string): Promise<string | undefined>
   return url;
 }
 /** A file uploaded through the dashboard (as opposed to a pasted link such as YouTube). */
-export const isUploadedFile = (url?: string) => !!url && (isMediaRef(url) || /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(url) || url.startsWith("/api/v1/files/"));
+export const isUploadedFile = (url?: string) =>
+  !!url &&
+  (isMediaRef(url) ||
+    /^https:\/\/[\w-]+\.(public|private)\.blob\.vercel-storage\.com\//.test(url) ||
+    url.startsWith("/api/v1/files/") ||
+    url.startsWith("/api/v1/blob/"));
 export const peekMediaUrl = (ref?: string) => (ref && !isMediaRef(ref) ? ref : ref ? urlCache.get(ref) : undefined);
 
 /* ── Rules ─────────────────────────────────────────────────────── */
@@ -132,8 +137,8 @@ export async function uploadBlob(blob: Blob, pathname: string, kind: "image" | "
     return (await api.post<{ url: string }>("/api/v1/admin/upload/db", { action: "finish", id })).url;
   }
   const { upload } = await import("@vercel/blob/client");
-  const r = await upload(pathname, blob, { access: "public", handleUploadUrl: "/api/v1/admin/upload", clientPayload: kind, contentType, headers: { "x-pmlkqk": "1" }, multipart: blob.size > 8 * 1024 * 1024 });
-  return kind === "doc" ? r.downloadUrl : r.url;
+  const r = await upload(pathname, blob, { access: "private", handleUploadUrl: "/api/v1/admin/upload", clientPayload: kind, contentType, headers: { "x-pmlkqk": "1" }, multipart: blob.size > 8 * 1024 * 1024 });
+  return `/api/v1/blob/${r.pathname}${kind === "doc" ? "?download=1" : ""}`;
 }
 
 /** Uploads an attachment unchanged; browsers download it rather than opening it. */

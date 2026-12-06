@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
+import type { QueryResultRow } from "pg";
 import { q } from "./db";
 import { burnPasswordCheck, decryptJSON, fingerprint, hashPassword, newToken, sha256, verifyPassword, verifyTotp } from "./crypto";
 import { HttpError, assertSameOrigin, ipHash } from "./http";
@@ -57,13 +58,18 @@ export const toProfile = (a: AdminRow): AdminProfile => ({
  * choose a new password before anything else can be done.
  */
 const STARTING_PASSWORD_HASH = "scrypt$32768$8$1$IYmOXrVi297eetG+m/mJlQ==$MnTbCSqQcZzfpEp2YyWLwL8CoZsvX3t8EwIkW/CnLBjoeKS0zuWYMtINvLY/LAVEJNht8Sz7vwAxTGMCT8g/zQ==";
-async function ensureAdminAccount() {
-  const rows = await q<{ n: string }>("SELECT count(*)::text AS n FROM admins");
+export async function ensureAdminAccount(
+  queryFn: <T extends QueryResultRow = QueryResultRow>(text: string, params?: unknown[]) => Promise<T[]> = q,
+) {
+  const rows = await queryFn<{ n: string }>("SELECT count(*)::text AS n FROM admins");
   if (rows[0].n !== "0") return;
   const username = (process.env.ADMIN_USERNAME || "Admin").trim();
   const pw = process.env.ADMIN_PASSWORD;
   const hash = pw && pw.length >= 8 ? await hashPassword(pw) : STARTING_PASSWORD_HASH;
-  await q("INSERT INTO admins (username, password_hash, must_change_password) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING", [username, hash, !(pw && pw.length >= 8)]);
+  await queryFn(
+    "INSERT INTO admins (username, password_hash, must_change_password) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
+    [username, hash, !(pw && pw.length >= 8)],
+  );
 }
 
 async function logEvent(req: NextRequest, username: string, success: boolean, reason: string) {
