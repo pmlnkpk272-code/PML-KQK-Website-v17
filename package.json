@@ -1,0 +1,40 @@
+{
+  "name": "pml-kqk-website",
+  "version": "17.0.0",
+  "private": true,
+  "description": "PML (KQK) official digital platform — public website + centralized admin CMS (frontend phase). Developed by Syed Muhammad Tayyab.",
+  "author": "Syed Muhammad Tayyab",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^3.12.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "14.14.0",
+    "gsap": "3.15.1",
+    "lucide-react": "1.87.0",
+    "next": "16.5.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

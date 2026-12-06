@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════
+   PML (KQK) DESIGN SYSTEM
+   Source of truth: the original membership form (index.html in ZIP)
+   --green-deep #0a3d1f · --green-mid #155d30 · --green-light #1e7d40
+   --gold #c8993a · --gold-light #e8bc60 · --gold-pale #f5e9cc
+   --cream #faf7f0 · --border #d4c49a
+   Primary / secondary are overridable at runtime from Admin → Website.
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  --brand-primary: #0a3d1f;
+  --brand-secondary: #c8993a;
+
+  --green-deep: var(--brand-primary);
+  --green-mid: color-mix(in oklab, var(--brand-primary) 78%, #3fae6a);
+  --green-light: color-mix(in oklab, var(--brand-primary) 62%, #4cc17a);
+  --gold: var(--brand-secondary);
+  --gold-light: color-mix(in oklab, var(--brand-secondary) 70%, #fff3c4);
+  --gold-pale: color-mix(in oklab, var(--brand-secondary) 22%, #fffaf0);
+  --cream: #faf7f0;
+  --line: #d4c49a;
+  --ink: #1a1a1a;
+  --ink-mid: #444444;
+  --ink-soft: #6b6b6b;
+  --danger: #c0392b;
+  --radius: 6px;
+}
+
+@theme inline {
+  --color-deep: var(--green-deep);
+  --color-mid: var(--green-mid);
+  --color-leaf: var(--green-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-pale: var(--gold-pale);
+  --color-cream: var(--cream);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-mid: var(--ink-mid);
+  --color-ink-soft: var(--ink-soft);
+  --color-danger: var(--danger);
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+
+  --radius-brand: var(--radius);
+  --shadow-brand: 0 4px 32px rgba(10, 61, 31, 0.14);
+  --shadow-lift: 0 18px 50px -18px rgba(10, 61, 31, 0.45);
+
+  --animate-shimmer: shimmer 2.4s linear infinite;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--gold-light); color: var(--green-deep); }
+
+/* Islamic geometric pattern carried over from the original form */
+.bg-geometric {
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='%23c8993a' stroke-width='.4' opacity='.25'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40Z' fill='none' stroke='%23c8993a' stroke-width='.3' opacity='.2'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%23c8993a' stroke-width='.4' opacity='.2'/%3E%3C/svg%3E");
+}
+.bg-geometric-dark {
+  background-color: var(--green-deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='%23c8993a' stroke-width='.5' opacity='.18'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%23c8993a' stroke-width='.5' opacity='.18'/%3E%3C/svg%3E");
+}
+
+/* Ornament divider (✦ between gold rules) */
+.ornament { display: flex; align-items: center; gap: 1rem; color: var(--gold); }
+.ornament::before, .ornament::after { content: ""; flex: 1; max-width: 120px; height: 1px; background: var(--gold); }
+
+/* Eyebrow label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Form controls — same anatomy as the original form */
+.input {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.85rem;
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(21, 93, 48, 0.12); background: #fff; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.admin .input { font-family: var(--font-sans); font-size: 0.9rem; }
+textarea.input { resize: vertical; min-height: 84px; }
+
+.label { font-family: var(--font-sans); font-size: 0.78rem; color: var(--ink-mid); letter-spacing: 0.03em; font-weight: 500; }
+
+/* Rich text output (article bodies) */
+.prose-brand p { margin: 0 0 1.15em; line-height: 1.85; font-size: 1.15rem; color: #2a2a2a; }
+.prose-brand h2 { font-family: var(--font-display); font-size: 1.6rem; color: var(--green-deep); margin: 1.6em 0 0.6em; }
+.prose-brand blockquote { border-left: 3px solid var(--gold); padding-left: 1rem; font-style: italic; color: var(--green-mid); margin: 1.4em 0; }
+.prose-brand ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.15em; }
+
+/* Scrollbar */
+.thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+
+/* Focus visibility */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ── Admin theme tokens (light / dark) ──────────────────────────── */
+.admin { --a-bg: #f3f1ea; --a-surface: #ffffff; --a-border: #e4ddc8; --a-text: #2a2a2a; --a-heading: var(--green-deep); --a-muted: #6b6b6b; --a-hover: #faf7f0; font-family: var(--font-sans); }
+.admin.admin-dark { --a-bg: #0b1510; --a-surface: #121f18; --a-border: #22382b; --a-text: #e6e2d6; --a-heading: #f5e9cc; --a-muted: #9aa79f; --a-hover: #1a2c22; color-scheme: dark; }
+.admin.admin-dark .input { background: #0e1a13; color: #e6e2d6; border-color: #2c4636; }
+.admin.admin-dark .label { color: #b9c2bb; }
+.admin.admin-compact td, .admin.admin-compact th { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; }
+
+/* ── Urdu / RTL ─────────────────────────────────────────────────── */
+.lang-ur {
+  --font-display: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --font-serif: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --font-sans: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", system-ui, sans-serif;
+  font-family: var(--font-serif);
+}
+.lang-ur .font-display, .lang-ur .font-serif, .lang-ur .font-sans, .lang-ur .eyebrow, .lang-ur .label, .lang-ur .input { font-family: "Noto Nastaliq Urdu", serif; }
+/* Nastaliq needs room above/below and must never be letter-spaced (it breaks letter joining) */
+.lang-ur * { letter-spacing: 0 !important; }
+.lang-ur h1, .lang-ur h2, .lang-ur h3, .lang-ur h4 { line-height: 1.75 !important; }
+.lang-ur p, .lang-ur li, .lang-ur blockquote, .lang-ur dd { line-height: 2.1; }
+.lang-ur .eyebrow { font-size: 0.82rem; font-weight: 600; }
+.lang-ur .prose-brand p { line-height: 2.25; }
+.lang-ur .uppercase { text-transform: none; }
+.lang-ur .font-mono, .lang-ur [lang="en"], .lang-ur input[type="email"], .lang-ur input[type="tel"], .lang-ur input[type="url"] { font-family: var(--font-mono, ui-monospace), Inter, sans-serif; }
+.lang-ur input[type="email"], .lang-ur input[type="tel"], .lang-ur .ltr { direction: ltr; text-align: right; }
+/* Mirror directional icons */
+[dir="rtl"] .lucide-arrow-right, [dir="rtl"] .lucide-arrow-left, [dir="rtl"] .lucide-chevron-right, [dir="rtl"] .lucide-chevron-left { transform: scaleX(-1); }
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+@keyframes ticker-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+[dir="rtl"] .animate-\[ticker_40s_linear_infinite\] { animation-name: ticker-rtl; }
+
+/* ── Opening splash screen ─────────────────────────────────────── */
+html.splash-done #splash { display: none !important; }
+html.splash-on, html.splash-on body { overflow: hidden; }
+@keyframes splash-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes splash-rise { from { opacity: 0; transform: translateY(30px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes splash-spin { to { transform: rotate(360deg); } }
+@keyframes splash-pulse { 0%, 100% { opacity: .45; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes splash-progress { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes splash-shine { 0% { background-position: -120% 0; } 60%, 100% { background-position: 220% 0; } }
+@keyframes splash-wave { 0%, 100% { transform: perspective(200px) rotateY(0deg) skewY(0deg); } 25% { transform: perspective(200px) rotateY(-10deg) skewY(-2deg); } 75% { transform: perspective(200px) rotateY(8deg) skewY(2deg); } }
+@keyframes splash-sheen { from { transform: translateX(-60px); } to { transform: translateX(150px); } }
+@keyframes splash-drift { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(8deg); } }
+.splash-in { opacity: 0; animation: splash-in .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+.splash-rise { opacity: 0; animation: splash-rise 1.1s cubic-bezier(.22, 1, .36, 1) forwards; }
+.splash-ring { animation: splash-spin 14s linear infinite; }
+.splash-glow { animation: splash-pulse 2.4s ease-in-out infinite; }
+.splash-progress { transform: translateX(-100%); animation: splash-progress linear forwards; }
+.splash-shine { background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%) no-repeat; background-size: 60% 100%; animation: splash-shine 3.2s ease-in-out 1.2s infinite; }
+.splash-flag { transform-origin: left center; animation: splash-wave 2.2s ease-in-out infinite; }
+.splash-sheen { animation: splash-sheen 2.2s linear infinite; }
+.splash-watermark { animation: splash-drift 12s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .splash-in, .splash-rise { animation-duration: .01s; }
+  .splash-ring, .splash-glow, .splash-shine, .splash-flag, .splash-sheen, .splash-watermark { animation: none; }
+}
